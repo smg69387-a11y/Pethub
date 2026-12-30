@@ -41,6 +41,23 @@ create table if not exists public.community_posts (
  updated_at timestamptz not null default now(),
  unique(author_id,client_ref)
 );
+
+-- Upgrade existing v1 installations safely (tables may already exist).
+alter table public.pets add column if not exists client_ref text;
+update public.pets set client_ref=id::text where client_ref is null;
+alter table public.pets alter column client_ref set not null;
+create unique index if not exists pets_owner_client_ref_uq on public.pets(owner_id,client_ref);
+
+alter table public.pet_records add column if not exists client_ref text;
+update public.pet_records set client_ref=id::text where client_ref is null;
+alter table public.pet_records alter column client_ref set not null;
+create unique index if not exists pet_records_owner_client_ref_uq on public.pet_records(owner_id,client_ref);
+
+alter table public.community_posts add column if not exists client_ref text;
+update public.community_posts set client_ref=id::text where client_ref is null;
+alter table public.community_posts alter column client_ref set not null;
+create unique index if not exists community_posts_author_client_ref_uq on public.community_posts(author_id,client_ref);
+
 create index if not exists pets_owner_idx on public.pets(owner_id);
 create index if not exists records_owner_pet_date_idx on public.pet_records(owner_id,pet_id,record_date desc);
 create index if not exists community_posts_created_idx on public.community_posts(created_at desc);
