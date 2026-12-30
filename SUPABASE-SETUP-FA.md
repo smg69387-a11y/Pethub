@@ -1,11 +1,27 @@
 # راه‌اندازی اتصال واقعی Supabase در PetHub
 
-1. در https://supabase.com/dashboard یک پروژه بساز.
-2. از Project Settings / API یا پنل Connect، Project URL و Publishable key را بردار.
-3. فایل `supabase-config.example.js` را به `supabase-config.js` کپی کن و مقادیر واقعی را وارد کن.
-4. در Supabase SQL Editor محتوای `supabase/schema.sql` را اجرا کن.
-5. فایل `supabase-config.js` را در ریشه کنار `index.html` قرار بده. این فایل را در Git commit نکن؛ publishable key قابل استفاده در مرورگر است، اما کلید secret/service_role مطلقاً ممنوع است.
-6. فایل `supabase/pethub-client.js` برای supabase-js v2 نوشته شده و باید بعد از CDN و config بارگذاری شود.
+## بخش اول: ساخت پروژه
+1. وارد https://supabase.com/dashboard شو و یک پروژه جدید بساز.
+2. از پنل Connect یا Project Settings → API، مقدار Project URL و Publishable key را بردار.
+3. در مخزن GitHub فایل `supabase-config.example.js` را باز کن و Edit بزن.
+4. مقدار `url` و `publishableKey` را با اطلاعات پروژه خودت جایگزین کن. این فایل در حال حاضر مستقیماً توسط `index.html` بارگذاری می‌شود.
 
-## نکته وضعیت
-این مخزن اکنون لایه اتصال، توابع Auth و عملیات بارگذاری/ذخیره را دارد، اما تا زمانی که URL و Publishable Key پروژه واقعی وارد نشود و SQL در پروژه اجرا نشود، اتصال زنده قابل آزمایش نیست. قبل از استفاده عمومی باید تست چندکاربره RLS و تست end-to-end انجام شود.
+## بخش دوم: ساخت دیتابیس
+1. در داشبورد Supabase وارد SQL Editor شو.
+2. فایل `supabase/schema.sql` را از مخزن باز کن.
+3. تمام SQL را کپی کن، در SQL Editor قرار بده و Run را بزن.
+4. در بخش Table Editor وجود جدول‌های `pets`، `pet_records` و `community_posts` را بررسی کن.
+
+## بخش سوم: احراز هویت
+1. در Authentication → Providers، ورود با Email را فعال کن.
+2. در Authentication → URL Configuration، آدرس سایت/محیطی را که برنامه را از آن اجرا می‌کنی به Redirect URLs اضافه کن.
+3. در تنظیمات ایمیل، تأیید ایمیل را مطابق نیازت تنظیم کن.
+
+## نکات امنیتی
+- فقط Publishable key یا کلید قدیمی anon را در فایل مرورگر قرار بده.
+- هرگز Secret key یا service_role را در HTML، JavaScript یا GitHub قرار نده.
+- RLS در SQL فعال است؛ پیش از استفاده واقعی، دسترسی دو حساب مستقل را آزمایش کن.
+- اطلاعات محلی موجود خودکار به حساب ابری منتقل نمی‌شوند؛ ابتدا باید ورود انجام شود و سپس اطلاعات جدید ذخیره شود.
+
+## وضعیت کنونی
+کد کلاینت Supabase v2، فرم ورود/ثبت‌نام، بازیابی نشست و همگام‌سازی CRUD در مخزن اضافه شده‌اند. تا زمانی که URL و Publishable Key واقعی در فایل تنظیمات وارد نشود و SQL در پروژه اجرا نشود، اتصال زنده و تست End-to-End ممکن نیست.
